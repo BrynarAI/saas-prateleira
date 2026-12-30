@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Prateleira — gestão para mercadinhos",
+  metadataBase: new URL(process.env.AUTH_URL ?? "https://donodavenda.jezreel.dev"),
+  title: "Dono da Venda — gestão para mercadinhos",
+  alternates: { canonical: "/" },
   description:
     "SaaS de estoque, lotes, PDV e equipe para mercearias. Trial 14 dias. Assinatura via Stripe.",
 };

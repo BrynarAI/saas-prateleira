@@ -25,7 +25,7 @@ async function main() {
   const owner = await prisma.user.create({
     data: {
       name: "Dono Demo",
-      email: "dono@prateleira.app",
+      email: "dono@donodavenda.app",
       passwordHash,
     },
   });
@@ -33,7 +33,7 @@ async function main() {
   const cashier = await prisma.user.create({
     data: {
       name: "Caixa Demo",
-      email: "caixa@prateleira.app",
+      email: "caixa@donodavenda.app",
       passwordHash,
     },
   });
@@ -134,8 +134,8 @@ async function main() {
   });
 
   console.log("Seed OK");
-  console.log("  dono@prateleira.app / demo1234 (OWNER)");
-  console.log("  caixa@prateleira.app / demo1234 (CASHIER)");
+  console.log("  dono@donodavenda.app / demo1234 (OWNER)");
+  console.log("  caixa@donodavenda.app / demo1234 (CASHIER)");
 }
 
 main()

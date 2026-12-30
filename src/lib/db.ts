@@ -17,7 +17,18 @@ function createPrisma() {
     globalForPrisma.pgPool = pool;
   }
   const adapter = new PrismaPg(pool);
-  return new PrismaClient({ adapter });
+  const client = new PrismaClient({ adapter });
+  if (process.env.DEMO_READONLY !== "true") return client;
+  // Demonstração pública: qualquer operação que não seja leitura é recusada.
+  const reads = /^(find|count|aggregate|groupBy)/;
+  return client.$extends({
+    query: {
+      $allOperations({ operation, args, query }) {
+        if (!reads.test(operation)) throw new Error("Demonstração somente leitura.");
+        return query(args);
+      },
+    },
+  }) as unknown as PrismaClient;
 }
 
 export const prisma = globalForPrisma.prisma ?? createPrisma();

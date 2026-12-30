@@ -1,3 +1,4 @@
+import { Brand } from "@/components/brand";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { requireSession } from "@/lib/session";
@@ -31,7 +32,7 @@ export default async function BillingPage({
     <div className="min-h-screen bg-background">
       <header className="flex items-center justify-between border-b border-border bg-card px-4 py-4 sm:px-8">
         <Link href={ok ? "/app/dashboard" : "/"} className="font-display text-2xl text-brand-dark">
-          Prateleira
+          <Brand />
         </Link>
         <div className="flex items-center gap-4 text-sm">
           {ok && (

@@ -50,7 +50,7 @@ export async function setActiveShopAction(shopId: string) {
   // use cookie as source of truth for active shop)
   const { cookies } = await import("next/headers");
   const jar = await cookies();
-  jar.set("prateleira_shop", shopId, {
+  jar.set("donodavenda_shop", shopId, {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
@@ -63,7 +63,7 @@ export async function resolveActiveShopId(): Promise<string | null> {
   const fromSession = await getActiveShopId();
   const { cookies } = await import("next/headers");
   const jar = await cookies();
-  const cookieShop = jar.get("prateleira_shop")?.value;
+  const cookieShop = jar.get("donodavenda_shop")?.value;
   const session = await auth();
   if (!session?.user) return null;
 
