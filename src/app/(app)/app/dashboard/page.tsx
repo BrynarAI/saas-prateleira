@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { formatBRL } from "@/lib/money";
 import { addDays, startOfDay } from "date-fns";
 import Link from "next/link";
+import { expiryCutoff, sellableStock } from "@/lib/expiry";
 
 export default async function DashboardPage() {
   const { org } = await requireOrgAccess();
@@ -25,9 +26,10 @@ export default async function DashboardPage() {
   }
 
   const today = startOfDay(new Date());
-  const week = addDays(today, 7);
+  const cutoff = expiryCutoff();
+  const week = addDays(cutoff, 7);
 
-  const [salesToday, products, lowStock, expiringLots] = await Promise.all([
+  const [salesToday, products, lowStock, expiringLots, expiredLots] = await Promise.all([
     prisma.sale.findMany({
       where: { shopId, createdAt: { gte: today } },
     }),
@@ -43,11 +45,16 @@ export default async function DashboardPage() {
       where: {
         product: { shopId },
         quantity: { gt: 0 },
-        expiresAt: { gte: today, lte: week },
+        expiresAt: { gte: cutoff, lte: week },
       },
       include: { product: true },
       orderBy: { expiresAt: "asc" },
       take: 10,
+    }),
+    prisma.lot.findMany({
+      where: { product: { shopId }, quantity: { gt: 0 }, expiresAt: { lt: cutoff } },
+      include: { product: true },
+      orderBy: { expiresAt: "asc" },
     }),
   ]);
 
@@ -60,7 +67,7 @@ export default async function DashboardPage() {
   for (const s of salesToday) byPay[s.paymentMethod] += s.totalCents;
 
   const low = lowStock.filter((p) => {
-    const stock = p.lots.reduce((a, l) => a + l.quantity, 0);
+    const stock = sellableStock(p.lots);
     return stock <= p.minStock;
   });
 
@@ -84,13 +91,29 @@ export default async function DashboardPage() {
         <Stat label="Cartão" value={formatBRL(byPay.CARD)} />
       </div>
 
+      {expiredLots.length > 0 && (
+        <section className="rounded-2xl border border-danger bg-card p-5">
+          <h2 className="font-display text-xl text-danger">Vencidos: retirar da prateleira</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {expiredLots.map((l) => (
+              <li key={l.id} className="flex justify-between gap-2">
+                <span>{l.product.name}</span>
+                <span className="text-danger">
+                  {l.quantity} un · venceu em {l.expiresAt?.toLocaleDateString("pt-BR", { timeZone: "UTC" })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-border bg-card p-5">
           <h2 className="font-display text-xl">Estoque baixo</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {low.length === 0 && <li className="text-muted">Nenhum alerta</li>}
             {low.slice(0, 8).map((p) => {
-              const stock = p.lots.reduce((a, l) => a + l.quantity, 0);
+              const stock = sellableStock(p.lots);
               return (
                 <li key={p.id} className="flex justify-between">
                   <span>{p.name}</span>
@@ -112,7 +135,7 @@ export default async function DashboardPage() {
               <li key={l.id} className="flex justify-between gap-2">
                 <span>{l.product.name}</span>
                 <span className="text-accent">
-                  {l.quantity} un · {l.expiresAt?.toLocaleDateString("pt-BR")}
+                  {l.quantity} un · {l.expiresAt?.toLocaleDateString("pt-BR", { timeZone: "UTC" })}
                 </span>
               </li>
             ))}

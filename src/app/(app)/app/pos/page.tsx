@@ -1,3 +1,4 @@
+import { sellableStock } from "@/lib/expiry";
 import { requireOrgAccess } from "@/lib/session";
 import { resolveActiveShopId } from "@/actions/shops";
 import { prisma } from "@/lib/db";
@@ -19,7 +20,7 @@ export default async function PosPage() {
     name: p.name,
     priceCents: p.priceCents,
     imageUrl: p.imageUrl,
-    stock: p.lots.reduce((a, l) => a + l.quantity, 0),
+    stock: sellableStock(p.lots),
   }));
 
   return (

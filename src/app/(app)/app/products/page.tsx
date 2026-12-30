@@ -1,3 +1,4 @@
+import { sellableStock } from "@/lib/expiry";
 import { requireRole } from "@/lib/session";
 import { resolveActiveShopId } from "@/actions/shops";
 import { prisma } from "@/lib/db";
@@ -35,7 +36,7 @@ export default async function ProductsPage() {
           </thead>
           <tbody>
             {products.map((p) => {
-              const stock = p.lots.reduce((a, l) => a + l.quantity, 0);
+              const stock = sellableStock(p.lots);
               return (
                 <tr key={p.id} className="border-b border-border/60">
                   <td className="px-4 py-3">

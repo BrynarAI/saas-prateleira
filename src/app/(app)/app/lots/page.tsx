@@ -1,3 +1,4 @@
+import { isExpired } from "@/lib/expiry";
 import { requireRole } from "@/lib/session";
 import { resolveActiveShopId } from "@/actions/shops";
 import { prisma } from "@/lib/db";
@@ -41,8 +42,9 @@ export default async function LotsPage() {
                 <td className="px-4 py-3">{formatBRL(l.costCents)}</td>
                 <td className="px-4 py-3">
                   {l.expiresAt
-                    ? l.expiresAt.toLocaleDateString("pt-BR")
+                    ? l.expiresAt.toLocaleDateString("pt-BR", { timeZone: "UTC" })
                     : "—"}
+                  {isExpired(l.expiresAt) && <span className="ml-2 font-semibold text-danger">vencido</span>}
                 </td>
               </tr>
             ))}

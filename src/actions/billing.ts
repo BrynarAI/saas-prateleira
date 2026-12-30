@@ -4,9 +4,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireSession } from "@/lib/session";
-import { getStripe, priceIdForPlan, planFromPriceId } from "@/lib/stripe";
+import { getStripe, priceIdForPlan } from "@/lib/stripe";
 import { hasStripeConfig } from "@/lib/env";
-import type { Plan, SubscriptionStatus } from "@/generated/prisma/client";
 
 export async function createCheckoutSession(plan: "ESSENCIAL" | "PROFISSIONAL") {
   const session = await requireSession();
@@ -79,36 +78,4 @@ export async function createPortalSession() {
     return_url: `${origin}/billing`,
   });
   redirect(portal.url);
-}
-
-export async function applySubscriptionToOrg(params: {
-  organizationId: string;
-  customerId?: string | null;
-  subscriptionId?: string | null;
-  priceId?: string | null;
-  status: string;
-}) {
-  const plan = params.priceId
-    ? planFromPriceId(params.priceId)
-    : ("NONE" as Plan);
-
-  const statusMap: Record<string, SubscriptionStatus> = {
-    active: "ACTIVE",
-    trialing: "TRIALING",
-    past_due: "PAST_DUE",
-    canceled: "CANCELED",
-    unpaid: "PAST_DUE",
-    incomplete: "NONE",
-    incomplete_expired: "CANCELED",
-  };
-
-  await prisma.organization.update({
-    where: { id: params.organizationId },
-    data: {
-      stripeCustomerId: params.customerId ?? undefined,
-      stripeSubscriptionId: params.subscriptionId ?? undefined,
-      plan: plan === "NONE" ? undefined : plan,
-      subscriptionStatus: statusMap[params.status] ?? "NONE",
-    },
-  });
 }
