@@ -1,0 +1,56 @@
+{
+ "name": "donodavenda-tour",
+ "baseUrl": "https://donodavenda.jezreel.dev",
+ "gifFps": 8,
+ "steps": [
+  {
+   "goto": "/",
+   "caption": "Dono da Venda: do estoque ao caixa",
+   "wait": 1500
+  },
+  {
+   "click": "a[href='/login']",
+   "caption": "Entre com a conta de demonstração",
+   "wait": 1500
+  },
+  {
+   "type": {
+    "into": "input[type=email]",
+    "text": "dono@donodavenda.app"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[type=password]",
+    "text": "demo1234"
+   },
+   "wait": 300
+  },
+  {
+   "click": "button[type=submit]",
+   "wait": 2000,
+   "waitFor": "nav"
+  },
+  {
+   "click": "a[href='/app/pos']",
+   "caption": "O caixa",
+   "wait": 1500
+  },
+  {
+   "click": "a[href='/app/products']",
+   "caption": "Os produtos da loja",
+   "wait": 1500
+  },
+  {
+   "click": "a[href='/app/lots']",
+   "caption": "Lotes e validade",
+   "wait": 1500
+  },
+  {
+   "click": "a[href='/app/sales']",
+   "caption": "As vendas feitas",
+   "wait": 2000
+  }
+ ]
+}

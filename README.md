@@ -1,5 +1,9 @@
 # Dono da Venda
 
+![Demonstração do Dono da Venda](docs/demo.gif)
+
+Roteiro da gravação em [`demo/tour.json`](demo/tour.json).
+
 SaaS de gestão para mercearias e mercadinhos: estoque com lotes/validade, PDV (dinheiro/PIX/cartão), equipe com papéis e **assinatura Stripe**.
 
 > Fora do escopo atual: NFC-e/NF-e e TEF de maquininha (roadmap).
