@@ -1,3 +1,4 @@
+import { Brand } from "@/components/brand";
 import Link from "next/link";
 import { logoutAction } from "@/actions/auth";
 import { ShopSwitcher } from "@/components/shop-switcher";
@@ -41,7 +42,7 @@ export function AppShell({
       <aside className="border-b border-border bg-brand-dark text-white lg:border-b-0 lg:border-r lg:border-brand">
         <div className="px-5 py-6">
           <Link href="/app/dashboard" className="font-display text-2xl tracking-tight">
-            Prateleira
+            <Brand />
           </Link>
           <p className="mt-1 truncate text-sm text-white/70">{orgName}</p>
         </div>

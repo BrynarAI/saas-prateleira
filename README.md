@@ -1,4 +1,4 @@
-# Prateleira
+# Dono da Venda
 
 SaaS de gestão para mercearias e mercadinhos: estoque com lotes/validade, PDV (dinheiro/PIX/cartão), equipe com papéis e **assinatura Stripe**.
 
@@ -55,8 +55,8 @@ Contas demo:
 
 | E-mail | Senha | Papel |
 |--------|-------|-------|
-| `dono@prateleira.app` | `demo1234` | OWNER |
-| `caixa@prateleira.app` | `demo1234` | CASHIER |
+| `dono@donodavenda.app` | `demo1234` | OWNER |
+| `caixa@donodavenda.app` | `demo1234` | CASHIER |
 
 Com `SEED_FORCE_ACTIVE=1`, a org seed entra como `ACTIVE` (útil para demo sem cartão).
 

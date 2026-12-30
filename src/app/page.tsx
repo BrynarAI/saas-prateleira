@@ -1,5 +1,7 @@
+import { Brand } from "@/components/brand";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
+import { demoAccount, isDemo } from "@/lib/demo";
 
 export default async function LandingPage() {
   const session = await auth();
@@ -15,7 +17,7 @@ export default async function LandingPage() {
       />
       <div className="relative mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <header className="flex items-center justify-between">
-          <span className="font-display text-3xl text-brand-dark">Prateleira</span>
+          <span className="font-display text-3xl text-brand-dark"><Brand /></span>
           <div className="flex gap-3 text-sm">
             {session ? (
               <Link
@@ -30,10 +32,10 @@ export default async function LandingPage() {
                   Entrar
                 </Link>
                 <Link
-                  href="/register"
+                  href={isDemo ? "/login" : "/register"}
                   className="rounded-full bg-brand px-4 py-2 text-white"
                 >
-                  Trial 14 dias
+                  {isDemo ? "Ver demonstração" : "Trial 14 dias"}
                 </Link>
               </>
             )}
@@ -42,19 +44,19 @@ export default async function LandingPage() {
 
         <section className="mt-20 max-w-2xl">
           <h1 className="font-display text-5xl leading-tight text-brand-dark sm:text-6xl">
-            A prateleira do seu mercado, em ordem.
+            Sua venda em ordem, do estoque ao caixa.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted">
             Estoque com lotes e validade, PDV com dinheiro/PIX/cartão, equipe com
             papéis e assinatura Stripe — feito para mercearias que precisam vender
-            e controlar o que tem na prateleira.
+            e saber o que tem em estoque e o que está para vencer.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/register"
+              href={isDemo ? "/login" : "/register"}
               className="rounded-full bg-brand px-6 py-3 text-sm font-medium text-white hover:bg-brand-dark"
             >
-              Começar grátis
+              {isDemo ? "Entrar na demonstração" : "Começar grátis"}
             </Link>
             <a
               href="#precos"
@@ -63,6 +65,11 @@ export default async function LandingPage() {
               Ver planos
             </a>
           </div>
+          {isDemo && (
+            <p className="mt-4 text-sm text-muted">
+              Demonstração somente leitura: {demoAccount.email} · senha {demoAccount.password}
+            </p>
+          )}
         </section>
 
         <section className="mt-24 grid gap-6 sm:grid-cols-3">
@@ -140,10 +147,10 @@ function PlanCard({
         ))}
       </ul>
       <Link
-        href="/register"
+        href={isDemo ? "/login" : "/register"}
         className="mt-6 inline-block rounded-full bg-brand px-5 py-2.5 text-sm text-white"
       >
-        Começar trial
+        {isDemo ? "Ver demonstração" : "Começar trial"}
       </Link>
     </div>
   );
