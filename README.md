@@ -1,8 +1,12 @@
 # Dono da Venda
 
-![Demonstração do Dono da Venda](docs/demo.gif)
+**Gestão para mercadinhos: estoque por lote e validade, caixa com dinheiro, PIX e cartão, e equipe com papéis.**
 
-Roteiro da gravação em [`demo/tour.json`](demo/tour.json).
+[Abrir a demo](https://donodavenda.jezreel.dev) · [Sobre o projeto](https://jezreel.dev/projetos/prateleira)
+
+> Em desenvolvimento: parte dos recursos ainda é simulada ou está incompleta.
+
+![Demonstração do Dono da Venda](docs/demo.gif)
 
 SaaS de gestão para mercearias e mercadinhos: estoque com lotes/validade, PDV (dinheiro/PIX/cartão), equipe com papéis e **assinatura Stripe**.
 
