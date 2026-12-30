@@ -29,7 +29,7 @@ export default async function ProductsPage() {
               <th className="px-4 py-3">Produto</th>
               <th className="px-4 py-3">Preço</th>
               <th className="px-4 py-3">Margem</th>
-              <th className="px-4 py-3">Estoque</th>
+              <th className="px-4 py-3">Em estoque</th>
               <th className="px-4 py-3" />
             </tr>
           </thead>
@@ -57,7 +57,7 @@ export default async function ProductsPage() {
                   </td>
                   <td className="px-4 py-3">{formatBRL(p.priceCents)}</td>
                   <td className="px-4 py-3">
-                    {marginPercent(p.costCents, p.priceCents)}%
+                    {marginPercent(p.costCents, p.priceCents).toLocaleString("pt-BR")}%
                   </td>
                   <td className="px-4 py-3">
                     <span className={stock <= p.minStock ? "text-danger" : ""}>
@@ -90,7 +90,7 @@ export default async function ProductsPage() {
       >
         <h2 className="font-display text-xl">Novo produto</h2>
         <input name="name" required placeholder="Nome" className="rounded-xl border px-3 py-2 text-sm" />
-        <input name="sku" placeholder="SKU" className="rounded-xl border px-3 py-2 text-sm" />
+        <input name="sku" placeholder="Código (opcional)" className="rounded-xl border px-3 py-2 text-sm" />
         <select name="categoryId" className="rounded-xl border px-3 py-2 text-sm" defaultValue="">
           <option value="">Sem categoria</option>
           {categories.map((c) => (
@@ -103,7 +103,10 @@ export default async function ProductsPage() {
           <input name="cost" required placeholder="Custo (ex 2,50)" className="rounded-xl border px-3 py-2 text-sm" />
           <input name="price" required placeholder="Preço venda" className="rounded-xl border px-3 py-2 text-sm" />
         </div>
-        <input name="minStock" type="number" defaultValue={5} className="rounded-xl border px-3 py-2 text-sm" />
+        <label className="grid gap-1 text-sm text-muted">
+          Estoque mínimo (abaixo disso, avisa)
+          <input name="minStock" type="number" defaultValue={5} className="rounded-xl border px-3 py-2 text-sm text-foreground" />
+        </label>
         <input name="image" type="file" accept="image/jpeg,image/png,image/webp" className="text-sm" />
         <button type="submit" className="rounded-xl bg-brand px-4 py-2 text-sm text-white">
           Salvar produto

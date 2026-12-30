@@ -1,16 +1,21 @@
 {
  "name": "donodavenda-tour",
- "baseUrl": "https://donodavenda.jezreel.dev",
- "gifFps": 8,
+ "baseUrl": "http://localhost:3301",
+ "gifFps": 6,
+ "gifWidth": 720,
  "steps": [
   {
    "goto": "/",
-   "caption": "Dono da Venda: do estoque ao caixa",
-   "wait": 1500
+   "caption": "Dono da Venda: o mercadinho do estoque ao caixa",
+   "wait": 2800
   },
   {
-   "click": "a[href='/login']",
-   "caption": "Entre com a conta de demonstração",
+   "scroll": 520,
+   "wait": 1800
+  },
+  {
+   "goto": "/login",
+   "caption": "Entre com seu e-mail e senha",
    "wait": 1500
   },
   {
@@ -29,28 +34,311 @@
   },
   {
    "click": "button[type=submit]",
-   "wait": 2000,
-   "waitFor": "nav"
+   "wait": 2500,
+   "waitFor": "main h1:has-text('Painel')"
   },
   {
-   "click": "a[href='/app/pos']",
-   "caption": "O caixa",
+   "caption": "Painel: quanto vendeu hoje, por forma de pagamento",
+   "wait": 3500
+  },
+  {
+   "scroll": 300,
+   "caption": "E o que está acabando ou perto de vencer",
+   "wait": 3500
+  },
+  {
+   "scroll": -300,
+   "wait": 500
+  },
+  {
+   "click": "aside a[href='/app/pos']",
+   "caption": "Vender: toque nos produtos",
+   "wait": 1800
+  },
+  {
+   "click": "main section button:has-text('Arroz 5kg')",
+   "wait": 600
+  },
+  {
+   "click": "main section button:has-text('Leite 1L')",
+   "wait": 300
+  },
+  {
+   "click": "main section button:has-text('Leite 1L')",
+   "wait": 600
+  },
+  {
+   "click": "main section button:has-text('Refrigerante 2L')",
+   "wait": 600
+  },
+  {
+   "type": {
+    "into": "input[placeholder^='Buscar']",
+    "text": "café"
+   },
+   "caption": "Ou busque pelo nome",
+   "wait": 900
+  },
+  {
+   "click": "main section button:has-text('Café 500g')",
+   "wait": 600
+  },
+  {
+   "fill": {
+    "into": "input[placeholder^='Buscar']",
+    "value": ""
+   },
+   "wait": 600
+  },
+  {
+   "click": "aside button:has-text('+') >> nth=0",
+   "caption": "Ajuste a quantidade no carrinho",
+   "wait": 900
+  },
+  {
+   "click": "button:text-is('PIX')",
+   "caption": "Escolha o pagamento. O estoque baixa na hora",
+   "wait": 2800,
+   "waitFor": "aside p:has-text('Venda')"
+  },
+  {
+   "click": "aside a[href='/app/dashboard']",
+   "caption": "A venda já entrou no painel",
+   "wait": 3200
+  },
+  {
+   "click": "aside a[href='/app/sales']",
+   "caption": "Histórico: cada venda, quem fez e como foi paga",
+   "wait": 2500
+  },
+  {
+   "scroll": 400,
    "wait": 1500
   },
   {
-   "click": "a[href='/app/products']",
-   "caption": "Os produtos da loja",
-   "wait": 1500
+   "click": "aside a[href='/app/categories']",
+   "caption": "Organize por categorias",
+   "wait": 2200
   },
   {
-   "click": "a[href='/app/lots']",
-   "caption": "Lotes e validade",
-   "wait": 1500
+   "type": {
+    "into": "input[name=name]",
+    "text": "Padaria"
+   },
+   "wait": 300
   },
   {
-   "click": "a[href='/app/sales']",
-   "caption": "As vendas feitas",
+   "click": "main button:has-text('Criar')",
+   "wait": 1800
+  },
+  {
+   "click": "aside a[href='/app/products']",
+   "caption": "Produtos, com preço, margem e estoque",
+   "wait": 2500
+  },
+  {
+   "scroll": 1400,
+   "caption": "Cadastrar um produto novo",
+   "wait": 900
+  },
+  {
+   "type": {
+    "into": "input[name=name]",
+    "text": "Pão de forma"
+   },
+   "wait": 200
+  },
+  {
+   "select": {
+    "from": "select[name=categoryId]",
+    "label": "Padaria"
+   },
+   "wait": 300
+  },
+  {
+   "type": {
+    "into": "input[name=cost]",
+    "text": "5,20"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[name=price]",
+    "text": "8,49"
+   },
+   "wait": 200
+  },
+  {
+   "fill": {
+    "into": "input[name=minStock]",
+    "value": "6"
+   },
+   "wait": 300
+  },
+  {
+   "upload": {
+    "into": "input[name=image]",
+    "file": "pao.png"
+   },
+   "caption": "Com foto",
+   "wait": 900
+  },
+  {
+   "click": "main button:has-text('Salvar produto')",
+   "wait": 2500
+  },
+  {
+   "hover": "tr:has-text('Pão de forma')",
+   "caption": "Já aparece na lista, sem estoque ainda",
+   "wait": 2500
+  },
+  {
+   "click": "aside a[href='/app/lots']",
+   "caption": "Lotes: cada entrada com a sua validade",
+   "wait": 2500
+  },
+  {
+   "scroll": 1400,
+   "caption": "Chegou mercadoria? Registre a entrada",
+   "wait": 900
+  },
+  {
+   "select": {
+    "from": "select[name=productId]",
+    "label": "Pão de forma"
+   },
+   "wait": 300
+  },
+  {
+   "type": {
+    "into": "input[name=quantity]",
+    "text": "4"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[name=cost]",
+    "text": "5,20"
+   },
+   "wait": 200
+  },
+  {
+   "fill": {
+    "into": "input[name=expiresAt]",
+    "value": "2027-01-04"
+   },
+   "wait": 600
+  },
+  {
+   "click": "main button:has-text('Registrar entrada')",
+   "wait": 2500
+  },
+  {
+   "hover": "tr:has-text('Pão de forma')",
+   "caption": "O que vence primeiro fica no topo",
+   "wait": 2500
+  },
+  {
+   "click": "aside a[href='/app/dashboard']",
+   "caption": "O painel avisa: estoque baixo e vencendo",
    "wait": 2000
+  },
+  {
+   "scroll": 350,
+   "wait": 3000
+  },
+  {
+   "click": "aside a[href='/app/team']",
+   "caption": "Equipe: um acesso para cada pessoa",
+   "wait": 2200
+  },
+  {
+   "type": {
+    "into": "input[name=name]",
+    "text": "João Lima"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[name=email]",
+    "text": "joao@donodavenda.app"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[name=password]",
+    "text": "demo1234"
+   },
+   "wait": 200
+  },
+  {
+   "click": "main button:has-text('Adicionar')",
+   "wait": 2500
+  },
+  {
+   "click": "aside a[href='/app/shops']",
+   "caption": "Mais de uma loja? Cada uma com seu estoque",
+   "wait": 2200
+  },
+  {
+   "select": {
+    "from": "#shopId",
+    "label": "Loja do Bairro"
+   },
+   "wait": 1800
+  },
+  {
+   "click": "aside a[href='/app/products']",
+   "caption": "Os produtos da Loja do Bairro",
+   "wait": 2800
+  },
+  {
+   "select": {
+    "from": "#shopId",
+    "label": "Loja Centro"
+   },
+   "wait": 900
+  },
+  {
+   "click": "aside button:has-text('Sair')",
+   "caption": "Agora, como a pessoa do caixa",
+   "wait": 2000
+  },
+  {
+   "goto": "/login",
+   "caption": "O caixa entra com a própria conta",
+   "wait": 1500
+  },
+  {
+   "type": {
+    "into": "input[type=email]",
+    "text": "caixa@donodavenda.app"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[type=password]",
+    "text": "demo1234"
+   },
+   "wait": 300
+  },
+  {
+   "click": "button[type=submit]",
+   "wait": 2500,
+   "waitFor": "main h1:has-text('Painel')"
+  },
+  {
+   "caption": "E vê só o que precisa: painel, caixa e vendas",
+   "wait": 3500
+  },
+  {
+   "caption": "Dono da Venda: sua venda em ordem",
+   "wait": 2500
   }
  ]
 }

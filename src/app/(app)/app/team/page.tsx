@@ -23,7 +23,9 @@ export default async function TeamPage() {
               <div className="font-medium">{m.user.name}</div>
               <div className="text-muted">{m.user.email}</div>
             </div>
-            <span className="text-muted">{m.role}</span>
+            <span className="text-muted">
+              {{ OWNER: "Dono", MANAGER: "Gerente", CASHIER: "Caixa" }[m.role]}
+            </span>
           </li>
         ))}
       </ul>

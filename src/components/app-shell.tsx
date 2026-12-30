@@ -9,8 +9,8 @@ const links: {
   label: string;
   roles: MembershipRole[];
 }[] = [
-  { href: "/app/dashboard", label: "Dashboard", roles: ["OWNER", "MANAGER", "CASHIER"] },
-  { href: "/app/pos", label: "PDV", roles: ["OWNER", "MANAGER", "CASHIER"] },
+  { href: "/app/dashboard", label: "Painel", roles: ["OWNER", "MANAGER", "CASHIER"] },
+  { href: "/app/pos", label: "Caixa", roles: ["OWNER", "MANAGER", "CASHIER"] },
   { href: "/app/products", label: "Produtos", roles: ["OWNER", "MANAGER"] },
   { href: "/app/lots", label: "Lotes", roles: ["OWNER", "MANAGER"] },
   { href: "/app/categories", label: "Categorias", roles: ["OWNER", "MANAGER"] },

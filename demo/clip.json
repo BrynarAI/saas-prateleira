@@ -1,0 +1,91 @@
+{
+ "name": "donodavenda-clip",
+ "baseUrl": "http://localhost:3301",
+ "gifFps": 6,
+ "gifWidth": 720,
+ "steps": [
+  {
+   "goto": "/login",
+   "wait": 1500
+  },
+  {
+   "type": {
+    "into": "input[type=email]",
+    "text": "dono@donodavenda.app"
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[type=password]",
+    "text": "demo1234"
+   },
+   "wait": 300
+  },
+  {
+   "click": "button[type=submit]",
+   "wait": 800,
+   "waitFor": "main h1:has-text('Painel')"
+  },
+  {
+   "caption": "Painel do dia",
+   "wait": 2000
+  },
+  {
+   "click": "aside a[href='/app/pos']",
+   "caption": "Vender: toque nos produtos",
+   "wait": 1800
+  },
+  {
+   "click": "main section button:has-text('Arroz 5kg')",
+   "wait": 600
+  },
+  {
+   "click": "main section button:has-text('Leite 1L')",
+   "wait": 300
+  },
+  {
+   "click": "main section button:has-text('Leite 1L')",
+   "wait": 600
+  },
+  {
+   "click": "main section button:has-text('Refrigerante 2L')",
+   "wait": 600
+  },
+  {
+   "type": {
+    "into": "input[placeholder^='Buscar']",
+    "text": "café"
+   },
+   "caption": "Ou busque pelo nome",
+   "wait": 900
+  },
+  {
+   "click": "main section button:has-text('Café 500g')",
+   "wait": 600
+  },
+  {
+   "fill": {
+    "into": "input[placeholder^='Buscar']",
+    "value": ""
+   },
+   "wait": 600
+  },
+  {
+   "click": "aside button:has-text('+') >> nth=0",
+   "caption": "Ajuste a quantidade no carrinho",
+   "wait": 900
+  },
+  {
+   "click": "button:text-is('PIX')",
+   "caption": "Escolha o pagamento. O estoque baixa na hora",
+   "wait": 2800,
+   "waitFor": "aside p:has-text('Venda')"
+  },
+  {
+   "click": "aside a[href='/app/dashboard']",
+   "caption": "A venda já está no painel",
+   "wait": 3000
+  }
+ ]
+}

@@ -67,13 +67,13 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-3xl">Dashboard</h1>
+        <h1 className="font-display text-3xl">Painel</h1>
         <p className="text-muted">{org.name}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Vendas hoje" value={formatBRL(revenue)} />
-        <Stat label="Tickets" value={String(salesToday.length)} />
+        <Stat label="Vendas feitas" value={String(salesToday.length)} />
         <Stat label="Produtos" value={String(products.length)} />
         <Stat label="Estoque baixo" value={String(low.length)} />
       </div>

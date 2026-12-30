@@ -35,7 +35,7 @@ export default async function LandingPage() {
                   href={isDemo ? "/login" : "/register"}
                   className="rounded-full bg-brand px-4 py-2 text-white"
                 >
-                  {isDemo ? "Ver demonstração" : "Trial 14 dias"}
+                  {isDemo ? "Ver demonstração" : "Testar 14 dias"}
                 </Link>
               </>
             )}
@@ -47,8 +47,8 @@ export default async function LandingPage() {
             Sua venda em ordem, do estoque ao caixa.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted">
-            Estoque com lotes e validade, PDV com dinheiro/PIX/cartão, equipe com
-            papéis e assinatura Stripe — feito para mercearias que precisam vender
+            Controle de validade, caixa com dinheiro, PIX e cartão e um acesso
+            para cada funcionário. Feito para mercearias que precisam vender
             e saber o que tem em estoque e o que está para vencer.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -74,9 +74,9 @@ export default async function LandingPage() {
 
         <section className="mt-24 grid gap-6 sm:grid-cols-3">
           {[
-            ["Lotes & validade", "Entrada por lote, baixa FIFO e alertas de vencimento."],
-            ["PDV real", "Caixa escolhe forma de pagamento; estoque atualiza na hora."],
-            ["Equipe & Stripe", "Dono, gerente e caixa. Cobrança recorrente pronta."],
+            ["Lotes & validade", "Cada entrada tem sua validade. O que vence antes sai primeiro e o painel avisa."],
+            ["Caixa rápido", "Toque no produto, escolha o pagamento e o estoque baixa na hora."],
+            ["Sua equipe", "Dono, gerente e caixa: cada um vê só o que precisa."],
           ].map(([t, d]) => (
             <div key={t} className="rounded-2xl border border-border bg-card/80 p-5 backdrop-blur">
               <h2 className="font-display text-xl">{t}</h2>
@@ -88,13 +88,13 @@ export default async function LandingPage() {
         <section id="precos" className="mt-24 pb-24">
           <h2 className="font-display text-3xl text-brand-dark">Planos</h2>
           <p className="mt-2 text-muted">
-            Trial de 14 dias inclusos. Cancele quando quiser no portal Stripe.
+            14 dias grátis para testar. Cancele quando quiser.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <PlanCard
               name="Essencial"
               price="R$ 97"
-              items={["1 loja", "Até 5 usuários", "Catálogo, lotes e PDV", "Dashboard"]}
+              items={["1 loja", "Até 5 usuários", "Produtos, lotes e caixa", "Painel do dia"]}
             />
             <PlanCard
               name="Profissional"
@@ -109,7 +109,7 @@ export default async function LandingPage() {
             />
           </div>
           <p className="mt-6 text-sm text-muted">
-            Fora do escopo atual: NFC-e/NF-e e TEF de maquininha (roadmap).
+            Ainda não emite nota fiscal nem se conecta à maquininha.
           </p>
         </section>
       </div>
@@ -150,7 +150,7 @@ function PlanCard({
         href={isDemo ? "/login" : "/register"}
         className="mt-6 inline-block rounded-full bg-brand px-5 py-2.5 text-sm text-white"
       >
-        {isDemo ? "Ver demonstração" : "Começar trial"}
+        {isDemo ? "Ver demonstração" : "Começar teste"}
       </Link>
     </div>
   );

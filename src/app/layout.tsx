@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Dono da Venda — gestão para mercadinhos",
   alternates: { canonical: "/" },
   description:
-    "SaaS de estoque, lotes, PDV e equipe para mercearias. Trial 14 dias. Assinatura via Stripe.",
+    "Estoque, validade, caixa e equipe para mercadinhos. 14 dias grátis para testar.",
 };
 
 export default function RootLayout({

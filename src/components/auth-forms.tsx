@@ -29,7 +29,7 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
       <p className="text-center text-sm text-muted">
         Não tem conta?{" "}
         <Link href="/register" className="text-brand underline">
-          Começar trial
+          Testar 14 dias grátis
         </Link>
       </p>
     </form>
