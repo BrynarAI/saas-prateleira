@@ -109,6 +109,12 @@ async function main() {
     return items;
   }
   const main_ = await stockShop(centro.id, catalog, 1);
+
+  // um lote já vencido, para o painel mostrar o aviso de retirar da prateleira
+  const yogurt = await prisma.product.findFirstOrThrow({ where: { shopId: centro.id, sku: "IOG-170" } });
+  await prisma.lot.create({
+    data: { productId: yogurt.id, quantity: 5, costCents: yogurt.costCents, expiresAt: addDays(new Date(), -2) },
+  });
   await stockShop(bairro.id, catalog.filter((_, i) => i % 2 === 0), 0.6);
 
   // vendas dos últimos 7 dias, sempre no passado, para o painel e o histórico
